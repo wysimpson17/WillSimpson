@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<!--
+  HOW THIS SITE IS PUT TOGETHER (three files, no installs needed):
+  • index.html  → the skeleton: what's on the page and in what order (this file)
+  • styles.css  → the paint: colours, fonts, layout, animations
+  • script.js   → the behaviour + ALL YOUR CONTENT (look for "YOUR CONTENT" at the top)
+  To view it, just double-click index.html and it opens in your browser.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Will Simpson · a small corner of the night sky</title>
+  <meta name="description" content="Will Simpson's corner of the internet: math, chess, cards, car soccer and a tesseract you can float around in.">
+
+  <!-- Fonts from Google: Caveat (handwriting) and Bricolage Grotesque (chunky text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <!-- "defer" = run the script after the page is built, so it can find everything -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Lets keyboard users jump past the menu -->
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- The starfield. script.js sprinkles stars in here. aria-hidden = screen readers ignore it -->
+  <div class="sky" id="sky" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Back to top">W<span>✦</span>S</a>
+    <nav aria-label="Main">
+      <ul id="nav-list"><!-- filled from the field map data in script.js --></ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section id="top" class="hero">
+      <div class="hero-card paper">
+        <p class="hero-kicker">Plat No. WS-07 · <span id="hero-place"></span> · clear skies tonight</p>
+        <h1 id="hero-name"></h1>
+        <p class="hero-line" id="hero-line"></p>
+        <p class="hero-about" id="hero-about"></p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#tesseract">Step into the tesseract ⟶</a>
+          <a class="btn btn-ink" href="#plat">Read the field map</a>
+        </div>
+      </div>
+
+      <!-- Hand-drawn constellations of the things I like -->
+      <figure class="hero-sky">
+        <svg viewBox="0 0 500 420" role="img" aria-labelledby="sky-title">
+          <title id="sky-title">A star chart with three made-up constellations: The Knight (an L-shape, like a chess knight's move), The Ace (a spade), and The Ceiling Shot (an arc), plus a small planet orbiting a star labelled home.</title>
+          <!-- The Knight: moves in an L -->
+          <polyline class="c-line" points="70,50 70,120 70,190 135,190"/>
+          <circle class="c-star" cx="70" cy="50" r="4"/><circle class="c-star" cx="70" cy="120" r="3"/>
+          <circle class="c-star" cx="70" cy="190" r="3.5"/><circle class="c-star big" cx="135" cy="190" r="5"/>
+          <text class="c-label" x="40" y="230">the Knight</text>
+
+          <!-- The Ace: a spade -->
+          <polyline class="c-line d2" points="330,40 290,90 282,125 302,148 330,135 358,148 378,125 370,90 330,40"/>
+          <polyline class="c-line d2" points="330,135 318,178 342,178 330,135"/>
+          <circle class="c-star" cx="330" cy="40" r="4.5"/><circle class="c-star" cx="290" cy="90" r="3"/>
+          <circle class="c-star" cx="282" cy="125" r="3"/><circle class="c-star" cx="302" cy="148" r="3"/>
+          <circle class="c-star" cx="358" cy="148" r="3"/><circle class="c-star" cx="378" cy="125" r="3"/>
+          <circle class="c-star" cx="370" cy="90" r="3"/><circle class="c-star" cx="318" cy="178" r="2.5"/>
+          <circle class="c-star" cx="342" cy="178" r="2.5"/>
+          <text class="c-label" x="300" y="210">the Ace</text>
+
+          <!-- The Ceiling Shot: up the wall, across, down to the goal -->
+          <polyline class="c-line d3" points="200,405 230,335 280,292 340,277 395,290 437,330 462,392"/>
+          <circle class="c-star" cx="200" cy="405" r="3"/><circle class="c-star" cx="230" cy="335" r="3"/>
+          <circle class="c-star" cx="280" cy="292" r="3.5"/><circle class="c-star big" cx="340" cy="277" r="5"/>
+          <circle class="c-star" cx="395" cy="290" r="3"/><circle class="c-star" cx="437" cy="330" r="3"/>
+          <circle class="c-star" cx="462" cy="392" r="4"/>
+          <text class="c-label" x="250" y="262">the Ceiling Shot</text>
+
+          <!-- Home star with a tiny planet orbiting it -->
+          <ellipse class="orbit-path" cx="440" cy="235" rx="34" ry="34"/>
+          <circle class="c-home" cx="440" cy="235" r="7"/>
+          <g class="orbiter"><circle class="c-planet" cx="474" cy="235" r="4.5"/></g>
+          <text class="c-label small" x="405" y="190">home</text>
+
+          <!-- loose background stars -->
+          <circle class="c-star dim" cx="180" cy="80" r="2"/><circle class="c-star dim" cx="220" cy="150" r="1.5"/>
+          <circle class="c-star dim" cx="120" cy="320" r="2"/><circle class="c-star dim" cx="40" cy="380" r="1.5"/>
+          <circle class="c-star dim" cx="470" cy="140" r="1.5"/><circle class="c-star dim" cx="160" cy="250" r="1.5"/>
+        </svg>
+        <figcaption>Tonight's sky, charted by me. Not astronomically accurate. Very personally accurate.</figcaption>
+      </figure>
+
+      <!-- The cozy windowsill along the bottom of the hero -->
+      <svg class="sill" viewBox="0 0 800 120" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A windowsill with a potted plant, a stack of books, a chess king and a steaming mug of tea">
+        <rect class="wood" x="0" y="98" width="800" height="22" rx="6"/>
+        <!-- plant -->
+        <g transform="translate(70,0)">
+          <path class="leaf" d="M40 62 C 22 44, 12 26, 20 8 C 34 22, 42 42, 40 62Z"/>
+          <path class="leaf" d="M40 62 C 58 46, 74 40, 84 22 C 62 22, 46 40, 40 62Z"/>
+          <path class="leaf" d="M40 62 C 30 52, 6 52, 0 40 C 20 34, 34 46, 40 62Z"/>
+          <path class="pot" d="M14 60 H66 L58 98 H22 Z"/>
+          <rect class="pot-rim" x="10" y="56" width="60" height="10" rx="3"/>
+        </g>
+        <!-- books -->
+        <g transform="translate(250,0)">
+          <rect class="b1" x="0" y="80" width="110" height="18" rx="3"/>
+          <rect class="b2" x="8" y="64" width="96" height="16" rx="3"/>
+          <rect class="b3" x="-4" y="50" width="104" height="14" rx="3"/>
+        </g>
+        <!-- chess king -->
+        <g transform="translate(420,0)" class="king">
+          <rect x="6" y="88" width="36" height="10" rx="3"/>
+          <path d="M12 88 L16 56 H32 L36 88Z"/>
+          <rect x="10" y="50" width="28" height="7" rx="3"/>
+          <circle cx="24" cy="44" r="7"/>
+          <rect x="22.5" y="26" width="3" height="14" rx="1"/><rect x="18" y="30.5" width="12" height="3" rx="1"/>
+        </g>
+        <!-- tea mug with steam -->
+        <g transform="translate(600,0)">
+          <path class="steam" d="M14 44 c -8 -10, 8 -14, 0 -26"/>
+          <path class="steam s2" d="M30 44 c -8 -10, 8 -14, 0 -26"/>
+          <rect class="mug" x="0" y="52" width="46" height="46" rx="9"/>
+          <path class="mug-handle" d="M46 62 a 13 13 0 0 1 0 26"/>
+          <text class="mug-text" x="23" y="82" text-anchor="middle">π</text>
+        </g>
+      </svg>
+    </section>
+
+    <!-- ============ FIELD MAP (navigation) ============ -->
+    <section id="plat" class="section" aria-labelledby="plat-h">
+      <p class="kicker">Before you wander</p>
+      <h2 id="plat-h">The field map</h2>
+      <p class="lede">For a year I walked neighbourhoods in southeast Houston with a clipboard, checking every lot on a paper plat map: what shape it was in, and whether anybody lived there. So I surveyed this website the same way. Pick a lot.</p>
+
+      <div class="plat">
+        <span class="street street-top" aria-hidden="true">Queen's Gambit Way</span>
+        <span class="street street-left" aria-hidden="true">Hit-on-Soft-17 Ln</span>
+        <nav class="lots-wrap" aria-label="Field map of this website">
+          <ol class="lots" id="lots"><!-- filled by script.js --></ol>
+        </nav>
+        <span class="street street-bottom" aria-hidden="true">Ceiling Shot Ave</span>
+        <p class="plat-legend">
+          <span class="compass" aria-hidden="true">✦</span>
+          Surveyed by W. Simpson · Dec 2026 · Scale: 1 in = 1 vibe
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section" aria-labelledby="about-h">
+      <p class="kicker">Lot 01 · Occupied</p>
+      <h2 id="about-h">The occupant</h2>
+      <div class="about-grid">
+        <div class="about-story" id="about-story"><!-- paragraphs from script.js --></div>
+        <aside class="sheet paper" aria-labelledby="sheet-h">
+          <h3 id="sheet-h">Character sheet</h3>
+          <dl id="sheet"><!-- stats from script.js --></dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ THE TESSERACT (timeline) ============ -->
+    <section id="tesseract" class="section" aria-labelledby="tess-h">
+      <p class="kicker">Lot 02 · Anomaly detected</p>
+      <h2 id="tess-h">The tesseract</h2>
+      <p class="lede">Somewhere outside of time, a version of me is floating behind the bookshelf of my own life. Pick a moment and he'll drift over and look through it. (Use the buttons, or the ← → arrow keys.)</p>
+
+      <div class="tess" id="tess">
+        <div class="tess-room" aria-hidden="true">
+          <span class="frame" style="--i:0"></span><span class="frame" style="--i:1"></span>
+          <span class="frame" style="--i:2"></span><span class="frame" style="--i:3"></span>
+          <span class="frame" style="--i:4"></span>
+        </div>
+
+        <!-- Little me, floating in the 4th dimension -->
+        <div class="tess-will" id="tess-will" aria-hidden="true">
+          <svg viewBox="0 0 70 100" width="70" height="100">
+            <path class="w-arm" d="M18 42 L8 60"/>
+            <path class="w-arm" d="M50 42 L62 66"/>
+            <path class="w-body" d="M16 38 Q34 28 52 38 L48 70 H20 Z"/>
+            <path class="w-leg" d="M27 70 L22 92"/><path class="w-leg" d="M41 70 L48 90"/>
+            <path class="w-scarf" d="M21 38 Q34 46 47 38"/>
+            <circle class="w-head" cx="34" cy="20" r="12"/>
+            <path class="w-hair" d="M22 18 Q24 4 36 6 Q48 8 46 18 Q40 12 34 13 Q27 13 22 18Z"/>
+            <text class="w-letter" x="34" y="60" text-anchor="middle">W</text>
+          </svg>
+        </div>
+
+        <ol class="tess-slots" id="tess-slots" aria-label="Moments in my timeline"><!-- buttons from script.js --></ol>
+      </div>
+
+      <div class="tess-controls">
+        <button class="btn btn-ghost" type="button" id="tess-prev">⟵ further back</button>
+        <span class="tess-count" id="tess-count"></span>
+        <button class="btn btn-ghost" type="button" id="tess-next">forward ⟶</button>
+      </div>
+
+      <!-- aria-live: screen readers announce the new chapter when it changes -->
+      <article class="tess-view paper" id="tess-view" aria-live="polite"></article>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="work" class="section" aria-labelledby="work-h">
+      <p class="kicker">Lot 03 · Occupied</p>
+      <h2 id="work-h">Parcels</h2>
+      <p class="lede">Things I've built, things I'm building, and one empty lot I've already got plans for. Each one gets a survey card, just like the real thing.</p>
+      <ul class="parcels tilt-parent" id="parcels"><!-- from script.js --></ul>
+    </section>
+
+    <!-- ============ BOOKSHELF ============ -->
+    <section id="shelf" class="section" aria-labelledby="shelf-h">
+      <p class="kicker">Lot 04 · Occupied</p>
+      <h2 id="shelf-h">The shelf</h2>
+      <p class="lede">In the tesseract, the bookshelf is how you talk across time. Mine's full of books, games and films I'd vouch for. Pull a spine out to read my one-line review.</p>
+      <div class="shelf-wrap">
+        <div class="shelf" id="shelf-row" role="group" aria-label="Bookshelf"><!-- spines from script.js --></div>
+      </div>
+      <div class="shelf-review paper" id="shelf-review" aria-live="polite">
+        <p class="hand">← pull something off the shelf</p>
+      </div>
+    </section>
+
+    <!-- ============ MUSEUM ============ -->
+    <section id="museum" class="section" aria-labelledby="museum-h">
+      <p class="kicker">Lot 05 · Occupied</p>
+      <h2 id="museum-h">Museum of small things</h2>
+      <p class="lede">Stuff that should probably have been thrown away, but has a story. Free admission. Please don't touch the queen.</p>
+      <ul class="museum tilt-parent" id="museum-list"><!-- from script.js --></ul>
+    </section>
+
+    <!-- ============ DIGITAL GARDEN ============ -->
+    <section id="garden" class="section" aria-labelledby="garden-h">
+      <p class="kicker">Lot 06 · Growing</p>
+      <h2 id="garden-h">The garden</h2>
+      <p class="lede">Half-finished thoughts that grow over time. 🌱 seedling = rough idea, 🌿 budding = getting there, 🌳 evergreen = I'd defend it in an argument. Follow the links between them; there's no right order.</p>
+      <div class="garden" id="garden-list"><!-- from script.js --></div>
+    </section>
+
+    <!-- ============ HIT OR STAND (blackjack trainer) ============ -->
+    <section id="blackjack" class="section" aria-labelledby="bj-h">
+      <p class="kicker">Lot 07 · The card table</p>
+      <h2 id="bj-h">Hit or Stand</h2>
+      <p class="lede">A blackjack trainer. Play a hand and I'll tell you what basic strategy (the mathematically best move) says about every choice you make. Keyboard: <kbd>H</kbd> hit, <kbd>S</kbd> stand, <kbd>D</kbd> double, <kbd>P</kbd> split, <kbd>N</kbd> next hand.</p>
+
+      <div class="bj-table">
+        <p class="bj-rules" aria-hidden="true">Blackjack pays 3 to 2 · Dealer stands on soft 17</p>
+        <div class="bj-row">
+          <p class="bj-label">Dealer <span id="bj-dealer-total"></span></p>
+          <div class="bj-hand" id="bj-dealer"></div>
+        </div>
+        <div class="bj-row">
+          <p class="bj-label">You <span id="bj-player-total"></span></p>
+          <div class="bj-hand" id="bj-player"></div>
+        </div>
+        <div class="bj-actions">
+          <button class="btn btn-gold" type="button" data-move="H">Hit <kbd>H</kbd></button>
+          <button class="btn btn-gold" type="button" data-move="S">Stand <kbd>S</kbd></button>
+          <button class="btn btn-gold" type="button" data-move="D">Double <kbd>D</kbd></button>
+          <button class="btn btn-gold" type="button" data-move="P">Split <kbd>P</kbd></button>
+          <button class="btn btn-ghost" type="button" id="bj-deal">Next hand <kbd>N</kbd></button>
+        </div>
+      </div>
+
+      <!-- aria-live: screen readers read out each verdict -->
+      <div class="bj-feedback paper" id="bj-feedback" aria-live="polite"></div>
+
+      <dl class="bj-score">
+        <div><dt>Chips</dt><dd id="bj-chips">100</dd></div>
+        <div><dt>Right calls</dt><dd id="bj-accuracy">–</dd></div>
+        <div><dt>Streak</dt><dd id="bj-streak">0</dd></div>
+        <div><dt>Best streak</dt><dd id="bj-best">0</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built by hand in Columbia, MO, mostly after dark. <span id="footer-note"></span></p>
+    <p><a href="#top">Float back to the top ↑</a></p>
+  </footer>
+
+  <noscript><p class="noscript">This site keeps its content in script.js, so please turn on JavaScript to see it.</p></noscript>
+</body>
+</html>
